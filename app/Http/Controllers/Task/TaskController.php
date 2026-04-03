@@ -27,7 +27,7 @@ class TaskController extends Controller
             allowedFilters: ['name', 'status', 'priority', 'milestone_id'],
             allowedSorts: ['name', 'sort_order', 'status', 'priority', 'due_date', 'created_at'],
             withPaginate: true,
-            relation: ['milestone', 'assignees', 'creator', 'timeEntries', 'subtasks', 'comments'],
+            relation: ['milestone', 'assignees', 'creator', 'timeEntries', 'subtasks', 'comments', 'projectStatus', 'blockedBy:id,name,status', 'blocking:id,name,status'],
             perPage: request()->get('per_page', 100),
             orderColumn: 'sort_order',
             orderPosition: 'asc',

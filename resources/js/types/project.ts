@@ -1,6 +1,7 @@
 import type { Client } from './client';
 import type { Milestone } from './milestone';
 import type { Model } from './model';
+import type { ProjectStatus } from './project-status';
 
 export type Project = Model & {
     code: string;
@@ -24,4 +25,5 @@ export type Project = Model & {
     created_by: number | null;
     client?: Client;
     milestones?: Milestone[];
+    statuses?: ProjectStatus[];
 };

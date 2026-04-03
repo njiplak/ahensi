@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import {
+    Activity,
     BookOpen,
     Briefcase,
     Clock,
@@ -69,6 +70,12 @@ const mainNavItems: NavItem[] = [
         title: 'Projects',
         href: projectIndex(),
         icon: FolderKanban,
+        permission: 'project.view',
+    },
+    {
+        title: 'Operations',
+        href: { url: '/backoffice/ops-dashboard', method: 'get' as const },
+        icon: Activity,
         permission: 'project.view',
     },
     {

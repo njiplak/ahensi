@@ -18,6 +18,7 @@ class Task extends Model
         'name',
         'description',
         'status',
+        'project_status_id',
         'priority',
         'sort_order',
         'estimated_hours',
@@ -76,5 +77,34 @@ class Task extends Model
     public function subtasks(): HasMany
     {
         return $this->hasMany(Subtask::class)->orderBy('sort_order');
+    }
+
+    public function projectStatus(): BelongsTo
+    {
+        return $this->belongsTo(ProjectStatus::class);
+    }
+
+    public function blockedByDependencies(): HasMany
+    {
+        return $this->hasMany(TaskDependency::class, 'task_id');
+    }
+
+    public function blockingDependencies(): HasMany
+    {
+        return $this->hasMany(TaskDependency::class, 'dependency_id');
+    }
+
+    public function blockedBy(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'task_dependencies', 'task_id', 'dependency_id')
+            ->withPivot('type')
+            ->withTimestamps();
+    }
+
+    public function blocking(): BelongsToMany
+    {
+        return $this->belongsToMany(self::class, 'task_dependencies', 'dependency_id', 'task_id')
+            ->withPivot('type')
+            ->withTimestamps();
     }
 }

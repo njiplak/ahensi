@@ -109,7 +109,7 @@ class ProjectController extends Controller
     public function show($id)
     {
         $data = $this->service->find($id);
-        $data->load(['client', 'milestones']);
+        $data->load(['client', 'milestones', 'statuses']);
 
         $members = User::where('status', 'active')
             ->select('id', 'name', 'email', 'job_title')

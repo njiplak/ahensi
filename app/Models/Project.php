@@ -127,4 +127,9 @@ class Project extends Model
     {
         return $this->hasMany(RetainerPeriod::class)->orderByDesc('period_start');
     }
+
+    public function statuses(): HasMany
+    {
+        return $this->hasMany(ProjectStatus::class)->orderBy('position');
+    }
 }
