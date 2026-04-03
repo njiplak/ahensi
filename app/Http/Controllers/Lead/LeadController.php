@@ -344,8 +344,8 @@ class LeadController extends Controller
         $monthlyTrend = LeadActivity::where('type', 'status_change')
             ->where('created_at', '>=', $sixMonthsAgo)
             ->whereRaw("JSON_EXTRACT(metadata, '$.to') IN ('won', 'lost')")
-            ->selectRaw("DATE_FORMAT(created_at, '%Y-%m') as month, JSON_EXTRACT(metadata, '$.to') as outcome, COUNT(*) as count")
-            ->groupByRaw("DATE_FORMAT(created_at, '%Y-%m'), JSON_EXTRACT(metadata, '$.to')")
+            ->selectRaw("strftime('%Y-%m', created_at) as month, JSON_EXTRACT(metadata, '$.to') as outcome, COUNT(*) as count")
+            ->groupByRaw("strftime('%Y-%m', created_at), JSON_EXTRACT(metadata, '$.to')")
             ->get()
             ->groupBy('month')
             ->map(function ($rows, $month) {

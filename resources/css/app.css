@@ -50,71 +50,108 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  /* ── Kawakib Zenith ── */
+
+  /* Base */
+  --background:               oklch(1 0 0);
+  --foreground:               oklch(0.281 0.126 266.5); /* #0D1F66 */
+
+  /* Card / Popover — white surface */
+  --card:                     oklch(1 0 0);
+  --card-foreground:          oklch(0.281 0.126 266.5);
+  --popover:                  oklch(1 0 0);
+  --popover-foreground:       oklch(0.281 0.126 266.5);
+
+  /* Primary — deep royal blue #163399 */
+  --primary:                  oklch(0.376 0.169 265.7);
+  --primary-foreground:       oklch(1 0 0);             /* white */
+
+  /* Secondary — blue surface tint #F4F7FF */
+  --secondary:                oklch(0.976 0.011 269.6);
+  --secondary-foreground:     oklch(0.376 0.169 265.7); /* primary blue */
+
+  /* Muted — same as secondary */
+  --muted:                    oklch(0.976 0.011 269.6);
+  --muted-foreground:         oklch(0.476 0.08 269.2);  /* #4A5A8A */
+
+  /* Accent — deep antique gold #7B6000 */
+  --accent:                   oklch(0.502 0.103 89.4);
+  --accent-foreground:        oklch(1 0 0);             /* white */
+
+  /* Destructive — keep original red */
+  --destructive:              oklch(0.577 0.245 27.325);
+  --destructive-foreground:   oklch(1 0 0);
+
+  /* Border / Input / Ring */
+  --border:                   oklch(0.894 0.029 268.3); /* #D4DCF0 */
+  --input:                    oklch(0.894 0.029 268.3);
+  --ring:                     oklch(0.376 0.169 265.7); /* primary blue */
+
+  /* Charts */
+  --chart-1:                  oklch(0.376 0.169 265.7); /* primary blue */
+  --chart-2:                  oklch(0.502 0.103 89.4);  /* accent gold */
+  --chart-3:                  oklch(0.476 0.08 269.2);  /* muted blue */
+  --chart-4:                  oklch(0.782 0.054 266.3); /* disabled blue tint */
+  --chart-5:                  oklch(0.782 0.083 95.4);  /* disabled gold tint */
+
+  /* Sidebar */
+  --sidebar:                  oklch(0.976 0.011 269.6); /* #F4F7FF */
+  --sidebar-foreground:       oklch(0.281 0.126 266.5);
+  --sidebar-primary:          oklch(0.376 0.169 265.7);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent:           oklch(0.894 0.029 268.3); /* border blue, subtle hover */
+  --sidebar-accent-foreground: oklch(0.376 0.169 265.7);
+  --sidebar-border:           oklch(0.894 0.029 268.3);
+  --sidebar-ring:             oklch(0.376 0.169 265.7);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* ── Kawakib Zenith dark mode ── */
+
+  --background:               oklch(0.2 0.04 266);
+  --foreground:               oklch(0.976 0.011 269.6);
+
+  --card:                     oklch(0.245 0.055 266);
+  --card-foreground:          oklch(0.976 0.011 269.6);
+  --popover:                  oklch(0.245 0.055 266);
+  --popover-foreground:       oklch(0.976 0.011 269.6);
+
+  /* Primary lightens in dark mode for legibility */
+  --primary:                  oklch(0.65 0.15 265.7);
+  --primary-foreground:       oklch(0.145 0.06 266);
+
+  --secondary:                oklch(0.28 0.06 266);
+  --secondary-foreground:     oklch(0.976 0.011 269.6);
+
+  --muted:                    oklch(0.28 0.06 266);
+  --muted-foreground:         oklch(0.65 0.05 268);
+
+  /* Accent gold lightens slightly */
+  --accent:                   oklch(0.68 0.13 89.4);
+  --accent-foreground:        oklch(0.145 0.04 89);
+
+  --destructive:              oklch(0.704 0.191 22.216);
+  --destructive-foreground:   oklch(1 0 0);
+
+  --border:                   oklch(1 0 0 / 10%);
+  --input:                    oklch(1 0 0 / 15%);
+  --ring:                     oklch(0.65 0.15 265.7);
+
+  --chart-1:                  oklch(0.65 0.15 265.7);
+  --chart-2:                  oklch(0.68 0.13 89.4);
+  --chart-3:                  oklch(0.65 0.05 268);
+  --chart-4:                  oklch(0.782 0.054 266.3);
+  --chart-5:                  oklch(0.782 0.083 95.4);
+
+  --sidebar:                  oklch(0.245 0.055 266);
+  --sidebar-foreground:       oklch(0.976 0.011 269.6);
+  --sidebar-primary:          oklch(0.65 0.15 265.7);
+  --sidebar-primary-foreground: oklch(0.145 0.06 266);
+  --sidebar-accent:           oklch(0.28 0.06 266);
+  --sidebar-accent-foreground: oklch(0.976 0.011 269.6);
+  --sidebar-border:           oklch(1 0 0 / 10%);
+  --sidebar-ring:             oklch(0.65 0.15 265.7);
 }
 
 @layer base {

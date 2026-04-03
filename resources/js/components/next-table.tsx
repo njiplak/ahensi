@@ -369,8 +369,6 @@ function NextTable<T>({
 
             const result = await load(params);
 
-            console.log(result);
-
             setData(result);
             setPagination({
                 pageIndex: result.current_page ? result.current_page - 1 : 0,
@@ -893,7 +891,7 @@ function NextTable<T>({
                                                                               ? 0
                                                                               : undefined,
                                                                       backgroundColor:
-                                                                          'hsl(var(--card))',
+                                                                          'var(--card)',
                                                                       zIndex: 10,
                                                                   } satisfies React.CSSProperties)
                                                                 : {};
@@ -975,7 +973,7 @@ function NextTable<T>({
                                                                               ? 0
                                                                               : undefined,
                                                                       backgroundColor:
-                                                                          'hsl(var(--card))',
+                                                                          'var(--card)',
                                                                       zIndex: 1,
                                                                   } satisfies React.CSSProperties)
                                                                 : {};

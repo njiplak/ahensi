@@ -4,6 +4,7 @@ import {
     BarChart3,
     BookOpen,
     Building2,
+    ChevronRight,
     ChevronsUpDown,
     FileText,
     FolderKanban,
@@ -20,6 +21,11 @@ import {
 import { useCan } from '@/hooks/use-can';
 import AppLogo from '@/components/app-logo';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import {
+    Collapsible,
+    CollapsibleContent,
+    CollapsibleTrigger,
+} from '@/components/ui/collapsible';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -41,6 +47,9 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
+    SidebarMenuSub,
+    SidebarMenuSubButton,
+    SidebarMenuSubItem,
     SidebarProvider,
     SidebarTrigger,
     useSidebar,
@@ -74,7 +83,7 @@ function SidebarUser() {
                             className="data-[state=open]:bg-sidebar-accent"
                         >
                             <Avatar className="h-8 w-8 rounded-full">
-                                <AvatarFallback className="rounded-full bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white">
+                                <AvatarFallback className="rounded-full bg-primary text-primary-foreground">
                                     {getInitials(user.name)}
                                 </AvatarFallback>
                             </Avatar>
@@ -135,11 +144,17 @@ function SidebarUser() {
     );
 }
 
+type SubMenuItem = {
+    title: string;
+    href: string;
+};
+
 type MenuItem = {
     title: string;
     href: string;
     icon: LucideIcon;
     permission?: string;
+    children?: SubMenuItem[];
 };
 
 const menuItems: MenuItem[] = [
@@ -151,7 +166,16 @@ const menuItems: MenuItem[] = [
     { title: 'Clients', href: backoffice.client.index.url(), icon: Building2, permission: 'client.view' },
     { title: 'Projects', href: backoffice.project.index.url(), icon: FolderKanban, permission: 'project.view' },
     { title: 'Resources', href: backoffice.resource.index.url(), icon: BarChart3, permission: 'resource.view' },
-    { title: 'Analytics', href: backoffice.analytics.index.url(), icon: TrendingUp, permission: 'resource.view' },
+    {
+        title: 'Analytics',
+        href: backoffice.analytics.index.url(),
+        icon: TrendingUp,
+        permission: 'resource.view',
+        children: [
+            { title: 'Sales', href: backoffice.analytics.index.url() + '/sales' },
+            { title: 'Project', href: backoffice.analytics.index.url() },
+        ],
+    },
     { title: 'Services', href: backoffice.service.index.url(), icon: BookOpen, permission: 'service.view' },
     { title: 'Invoices', href: backoffice.invoice.index.url(), icon: Receipt, permission: 'invoice.view' },
     { title: 'Expenses', href: backoffice.expense.index.url(), icon: Wallet, permission: 'expense.view' },
@@ -195,16 +219,48 @@ export default function AppLayout({ children }: AppLayoutProps) {
                         <SidebarGroupLabel>Menu</SidebarGroupLabel>
                         <SidebarGroupContent>
                             <SidebarMenu>
-                                {filteredItems.map((item) => (
-                                    <SidebarMenuItem key={item.title}>
-                                        <SidebarMenuButton asChild isActive={isMenuActive(item.href)}>
-                                            <Link href={item.href}>
-                                                <item.icon />
-                                                <span>{item.title}</span>
-                                            </Link>
-                                        </SidebarMenuButton>
-                                    </SidebarMenuItem>
-                                ))}
+                                {filteredItems.map((item) =>
+                                    item.children ? (
+                                        <Collapsible
+                                            key={item.title}
+                                            asChild
+                                            defaultOpen={currentUrl.split('?')[0].startsWith(item.href)}
+                                            className="group/collapsible"
+                                        >
+                                            <SidebarMenuItem>
+                                                <CollapsibleTrigger asChild>
+                                                    <SidebarMenuButton isActive={isMenuActive(item.href)} tooltip={item.title}>
+                                                        <item.icon />
+                                                        <span>{item.title}</span>
+                                                        <ChevronRight className="ml-auto size-4 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                                                    </SidebarMenuButton>
+                                                </CollapsibleTrigger>
+                                                <CollapsibleContent>
+                                                    <SidebarMenuSub>
+                                                        {item.children.map((sub) => (
+                                                            <SidebarMenuSubItem key={sub.title}>
+                                                                <SidebarMenuSubButton asChild isActive={currentUrl.split('?')[0] === sub.href}>
+                                                                    <Link href={sub.href}>
+                                                                        <span>{sub.title}</span>
+                                                                    </Link>
+                                                                </SidebarMenuSubButton>
+                                                            </SidebarMenuSubItem>
+                                                        ))}
+                                                    </SidebarMenuSub>
+                                                </CollapsibleContent>
+                                            </SidebarMenuItem>
+                                        </Collapsible>
+                                    ) : (
+                                        <SidebarMenuItem key={item.title}>
+                                            <SidebarMenuButton asChild isActive={isMenuActive(item.href)}>
+                                                <Link href={item.href}>
+                                                    <item.icon />
+                                                    <span>{item.title}</span>
+                                                </Link>
+                                            </SidebarMenuButton>
+                                        </SidebarMenuItem>
+                                    ),
+                                )}
                             </SidebarMenu>
                         </SidebarGroupContent>
                     </SidebarGroup>

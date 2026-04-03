@@ -241,11 +241,11 @@ class AnalyticsController extends Controller
         $sixMonthsAgo = Carbon::now()->subMonths(5)->startOfMonth()->toDateString();
         $monthly = TimeEntry::where('date', '>=', $sixMonthsAgo)
             ->selectRaw("
-                DATE_FORMAT(date, '%Y-%m') as month,
+                strftime('%Y-%m', date) as month,
                 COALESCE(SUM(duration_minutes), 0) as total_minutes,
                 COALESCE(SUM(CASE WHEN is_billable = 1 THEN duration_minutes ELSE 0 END), 0) as billable_minutes
             ")
-            ->groupByRaw("DATE_FORMAT(date, '%Y-%m')")
+            ->groupByRaw("strftime('%Y-%m', date)")
             ->orderBy('month')
             ->get()
             ->map(function ($row) {

@@ -1,11 +1,16 @@
 <?php
 
 use App\Http\Controllers\Analytics\AnalyticsController;
+use App\Http\Controllers\Analytics\SalesAnalyticsController;
 use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => 'auth', 'prefix' => 'backoffice/analytics', 'as' => 'backoffice.analytics.'], function () {
     Route::group(['middleware' => 'permission:resource.view'], function () {
         Route::get('/', [AnalyticsController::class, 'index'])->name('index');
+
+        // Sales Analytics
+        Route::get('/sales', [SalesAnalyticsController::class, 'index'])->name('sales');
+        Route::get('/sales/data', [SalesAnalyticsController::class, 'data'])->name('sales.data');
         Route::get('/project-profitability', [AnalyticsController::class, 'projectProfitability'])->name('project-profitability');
         Route::get('/team-utilization', [AnalyticsController::class, 'teamUtilization'])->name('team-utilization');
         Route::get('/budget-vs-actual', [AnalyticsController::class, 'budgetVsActual'])->name('budget-vs-actual');
