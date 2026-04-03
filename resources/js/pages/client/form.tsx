@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { jsonHeaders } from '@/lib/csrf';
@@ -421,7 +422,7 @@ function UpsellSection({ clientId }: { clientId: number }) {
                 <div className="mb-3 space-y-2 rounded-lg border p-3">
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                         <Input placeholder="Opportunity title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="text-sm" />
-                        <Input type="number" placeholder="Est. value" value={form.estimated_value} onChange={(e) => setForm({ ...form, estimated_value: e.target.value })} className="text-sm" />
+                        <CurrencyInput placeholder="Est. value" value={form.estimated_value} onValueChange={(v) => setForm({ ...form, estimated_value: String(v) })} className="text-sm" />
                         <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
                             <SelectTrigger className="text-sm"><SelectValue /></SelectTrigger>
                             <SelectContent>

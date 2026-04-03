@@ -13,6 +13,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -750,7 +751,7 @@ function RecurringInvoicesSection({ project }: { project: Project }) {
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <Label>Amount (IDR)</Label>
-                            <Input type="number" min="0" step="0.01" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
+                            <CurrencyInput value={form.amount} onValueChange={(v) => setForm({ ...form, amount: String(v) })} />
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <Label>Tax Rate (%)</Label>

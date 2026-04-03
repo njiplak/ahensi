@@ -2,6 +2,7 @@ import { router, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -84,12 +85,9 @@ export default function ServiceForm({ service }: Props) {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="flex flex-col gap-1.5">
                         <Label>Base Price</Label>
-                        <Input
-                            type="number"
-                            step="0.01"
-                            min="0"
-                            value={data.base_price ?? ''}
-                            onChange={(e) => setData('base_price', e.target.value as any)}
+                        <CurrencyInput
+                            value={data.base_price}
+                            onValueChange={(v) => setData('base_price', v)}
                         />
                         <InputError message={errors?.base_price} />
                     </div>

@@ -15,6 +15,7 @@ use App\Contract\Milestone\MilestoneContract;
 use App\Contract\Project\ProjectContract;
 use App\Contract\Proposal\ProposalContract;
 use App\Contract\ProposalTemplate\ProposalTemplateContract;
+use App\Contract\SaasStartup\SaasStartupContract;
 use App\Contract\Service\ServiceContract;
 use App\Contract\Setting\PermissionContract;
 use App\Contract\Setting\RoleContract;
@@ -35,6 +36,7 @@ use App\Service\Milestone\MilestoneService;
 use App\Service\Project\ProjectService;
 use App\Service\Proposal\ProposalService;
 use App\Service\ProposalTemplate\ProposalTemplateService;
+use App\Service\SaasStartup\SaasStartupService;
 use App\Service\Service\ServiceService;
 use App\Service\Setting\PermissionService;
 use App\Service\Setting\RoleService;
@@ -81,6 +83,9 @@ class ContractProvider extends ServiceProvider
 
         // Proposal Template
         ProposalTemplateContract::class => ProposalTemplateService::class,
+
+        // SaaS Startup
+        SaasStartupContract::class => SaasStartupService::class,
 
         // Service
         ServiceContract::class => ServiceService::class,

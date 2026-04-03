@@ -2,6 +2,7 @@ import { router, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -102,12 +103,9 @@ export default function ExpenseForm({ expense, clients = [], projects = [] }: Pr
                     </div>
                     <div className="flex flex-col gap-1.5">
                         <Label>Amount</Label>
-                        <Input
-                            type="number"
-                            step="1"
-                            min="0"
+                        <CurrencyInput
                             value={data.amount}
-                            onChange={(e) => setData('amount', e.target.value as any)}
+                            onValueChange={(v) => setData('amount', v)}
                         />
                         <InputError message={errors?.amount} />
                     </div>

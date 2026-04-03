@@ -2,6 +2,7 @@ import { useForm, usePage } from '@inertiajs/react';
 import { CheckCircle2, LoaderCircle } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -80,7 +81,7 @@ export default function InquiryForm() {
                             </div>
                             <div className="flex flex-col gap-1.5">
                                 <Label>Estimated Budget (IDR)</Label>
-                                <Input type="number" min="0" value={data.estimated_value} onChange={(e) => setData('estimated_value', e.target.value)} placeholder="Optional" />
+                                <CurrencyInput value={data.estimated_value} onValueChange={(v) => setData('estimated_value', String(v))} placeholder="Optional" />
                             </div>
                         </div>
 

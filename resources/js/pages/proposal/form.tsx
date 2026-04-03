@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -464,13 +465,10 @@ export default function ProposalForm({ proposal, clients = [], leads = [], servi
                                             </Select>
                                         </div>
                                         <div>
-                                            <Input
-                                                type="number"
-                                                step="1"
-                                                min="0"
+                                            <CurrencyInput
                                                 value={item.unit_price}
-                                                onChange={(e) => updateItem(idx, 'unit_price', e.target.value)}
-                                                className="text-right text-sm"
+                                                onValueChange={(v) => updateItem(idx, 'unit_price', v)}
+                                                className="text-sm"
                                             />
                                         </div>
                                         <div>
@@ -485,14 +483,11 @@ export default function ProposalForm({ proposal, clients = [], leads = [], servi
                                             />
                                         </div>
                                         <div>
-                                            <Input
-                                                type="number"
-                                                step="1000"
-                                                min="0"
+                                            <CurrencyInput
                                                 value={item.cost_rate}
-                                                onChange={(e) => updateItem(idx, 'cost_rate', e.target.value)}
+                                                onValueChange={(v) => updateItem(idx, 'cost_rate', v)}
                                                 placeholder="cost/hr"
-                                                className="text-right text-sm"
+                                                className="text-sm"
                                             />
                                         </div>
                                         <div className="flex items-center justify-end text-sm font-medium">
@@ -578,14 +573,23 @@ export default function ProposalForm({ proposal, clients = [], leads = [], servi
                                 </div>
                                 {data.discount_type !== 'none' && (
                                     <div className="w-28">
-                                        <Input
-                                            type="number"
-                                            min="0"
-                                            step="0.01"
-                                            value={data.discount_value}
-                                            onChange={(e) => setData('discount_value', e.target.value as any)}
-                                            className="text-right text-sm"
-                                        />
+                                        {data.discount_type === 'fixed' ? (
+                                            <CurrencyInput
+                                                value={data.discount_value}
+                                                onValueChange={(v) => setData('discount_value', v)}
+                                                className="text-sm"
+                                            />
+                                        ) : (
+                                            <Input
+                                                type="number"
+                                                min="0"
+                                                max="100"
+                                                step="0.01"
+                                                value={data.discount_value}
+                                                onChange={(e) => setData('discount_value', e.target.value as any)}
+                                                className="text-right text-sm"
+                                            />
+                                        )}
                                     </div>
                                 )}
                             </div>

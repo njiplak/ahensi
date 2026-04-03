@@ -3,6 +3,7 @@ import { LoaderCircle, Plus, Trash } from 'lucide-react';
 import { useMemo } from 'react';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -185,9 +186,9 @@ export default function ProposalTemplateForm({ template, services = [] }: Props)
                                 <div className="flex-1 grid grid-cols-1 gap-2 sm:grid-cols-6">
                                     <Input placeholder="Title" value={item.title} onChange={(e) => setItem(i, 'title', e.target.value)} className="sm:col-span-2 text-sm" />
                                     <Input type="number" min="0" step="0.5" value={item.quantity} onChange={(e) => setItem(i, 'quantity', e.target.value)} placeholder="Qty" className="text-sm" />
-                                    <Input type="number" min="0" value={item.unit_price} onChange={(e) => setItem(i, 'unit_price', e.target.value)} placeholder="Price" className="text-sm" />
+                                    <CurrencyInput value={item.unit_price} onValueChange={(v) => setItem(i, 'unit_price', v)} placeholder="Price" className="text-sm" />
                                     <Input type="number" min="0" step="0.5" value={item.estimated_hours} onChange={(e) => setItem(i, 'estimated_hours', e.target.value)} placeholder="Est. hrs" className="text-sm" />
-                                    <Input type="number" min="0" value={item.cost_rate} onChange={(e) => setItem(i, 'cost_rate', e.target.value)} placeholder="Cost/hr" className="text-sm" />
+                                    <CurrencyInput value={item.cost_rate} onValueChange={(v) => setItem(i, 'cost_rate', v)} placeholder="Cost/hr" className="text-sm" />
                                 </div>
                                 <Button type="button" variant="ghost" size="icon" className="size-8 text-destructive" onClick={() => removeItem(i)} disabled={data.items.length <= 1}>
                                     <Trash className="size-3.5" />
@@ -210,7 +211,11 @@ export default function ProposalTemplateForm({ template, services = [] }: Props)
                                 </SelectContent>
                             </Select>
                             {data.discount_type !== 'none' && (
-                                <Input type="number" min="0" value={data.discount_value} onChange={(e) => setData('discount_value', e.target.value)} />
+                                data.discount_type === 'fixed' ? (
+                                    <CurrencyInput value={data.discount_value} onValueChange={(v) => setData('discount_value', v)} />
+                                ) : (
+                                    <Input type="number" min="0" max="100" step="0.01" value={data.discount_value} onChange={(e) => setData('discount_value', e.target.value)} />
+                                )
                             )}
                         </div>
                     </div>

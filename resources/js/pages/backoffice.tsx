@@ -30,6 +30,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -516,11 +517,11 @@ export default function Backoffice() {
                     <div className="grid grid-cols-3 gap-3">
                         <div className="flex flex-col gap-1">
                             <Label className="text-xs">Monthly Target</Label>
-                            <Input type="number" min="0" className="h-8 text-xs" value={goalForm.monthly} onChange={(e) => setGoalForm({ ...goalForm, monthly: e.target.value })} />
+                            <CurrencyInput className="h-8 text-xs" value={goalForm.monthly} onValueChange={(v) => setGoalForm({ ...goalForm, monthly: String(v) })} />
                         </div>
                         <div className="flex flex-col gap-1">
                             <Label className="text-xs">Quarterly Target</Label>
-                            <Input type="number" min="0" className="h-8 text-xs" value={goalForm.quarterly} onChange={(e) => setGoalForm({ ...goalForm, quarterly: e.target.value })} />
+                            <CurrencyInput className="h-8 text-xs" value={goalForm.quarterly} onValueChange={(v) => setGoalForm({ ...goalForm, quarterly: String(v) })} />
                         </div>
                         <div className="flex flex-col gap-1">
                             <Label className="text-xs">Currency</Label>

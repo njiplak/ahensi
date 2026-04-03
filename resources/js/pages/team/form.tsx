@@ -3,6 +3,7 @@ import { LoaderCircle } from 'lucide-react';
 
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
+import { CurrencyInput } from '@/components/currency-input';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -222,28 +223,18 @@ export default function TeamForm({ member, roles = [] }: Props) {
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="flex flex-col gap-1.5">
                         <Label>Hourly Cost Rate (IDR)</Label>
-                        <Input
-                            type="number"
-                            step="0.01"
-                            min="0"
+                        <CurrencyInput
                             value={data.hourly_cost_rate}
-                            onChange={(e) =>
-                                setData('hourly_cost_rate', e.target.value)
-                            }
+                            onValueChange={(v) => setData('hourly_cost_rate', String(v))}
                             placeholder="Internal cost per hour"
                         />
                         <InputError message={errors?.hourly_cost_rate} />
                     </div>
                     <div className="flex flex-col gap-1.5">
                         <Label>Billable Rate (IDR)</Label>
-                        <Input
-                            type="number"
-                            step="0.01"
-                            min="0"
+                        <CurrencyInput
                             value={data.billable_rate}
-                            onChange={(e) =>
-                                setData('billable_rate', e.target.value)
-                            }
+                            onValueChange={(v) => setData('billable_rate', String(v))}
                             placeholder="Client-facing rate per hour"
                         />
                         <InputError message={errors?.billable_rate} />
